@@ -93,3 +93,5 @@ The ablation tables can be reconstructed directly from their packaged data:
 ~~~
 
 The [matched-exterior reproduction guide](experiments/matched-exterior/README.md) gives separate commands for rebuilding the paper's CoRe table, replaying the independent run, regenerating Fig. 4, and running the same-objective cap comparison from scratch.
+
+The [shortestness supplement](reproduction/shortestness/README.md) gives the proof, per-instance evidence, and runnable artifact. It establishes 617 of 627 reachable cases as shortest, including 140 additional cases beyond the main SRIP configuration. Ten shortestness intervals remain open.

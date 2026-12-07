@@ -208,3 +208,5 @@ python -X utf8 core_reproduction_table.py --output-dir checked
 python -X utf8 summarize_matched.py --original data/matched-original.jsonl --same-objective data/matched-core-only.jsonl --large-cap data/matched-large-cap.jsonl --output checked/matched-summary.json
 python -X utf8 matched_core_only.py --seconds 1 --repeats 3 --caps 20000 200000 --output matched-core-only-rerun.jsonl
 ~~~
+
+[最短性复现补包](reproduction/shortestness/README.md) 提供数学证明、逐例证据和复现代码。627 个可达实例中 617 个已证最短，SRIP 主配置未覆盖的 150 例中 140 例已证最短，另有 10 例保留上下界。

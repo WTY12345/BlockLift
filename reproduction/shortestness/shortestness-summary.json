@@ -1,0 +1,70 @@
+{
+  "instances": 693,
+  "reachable": 627,
+  "unreachable": 66,
+  "shortest_certified": 617,
+  "shortest_open": 10,
+  "frozen_paths_improved": 14,
+  "public_comparison": {
+    "srip_main": {
+      "paths": 477,
+      "blocklift_only": 150,
+      "shorter": 0,
+      "equal": 477,
+      "longer": 0,
+      "baseline_only": 0,
+      "additional_certified_shortest": 140,
+      "shared_certified_shortest": 477
+    },
+    "srip_all": {
+      "paths": 492,
+      "blocklift_only": 135,
+      "shorter": 0,
+      "equal": 492,
+      "longer": 0,
+      "baseline_only": 0,
+      "additional_certified_shortest": 125,
+      "shared_certified_shortest": 492
+    },
+    "nuasp": {
+      "paths": 432,
+      "blocklift_only": 195,
+      "shorter": 0,
+      "equal": 432,
+      "longer": 0,
+      "baseline_only": 0,
+      "additional_certified_shortest": 185,
+      "shared_certified_shortest": 432
+    },
+    "paris": {
+      "paths": 425,
+      "blocklift_only": 202,
+      "shorter": 33,
+      "equal": 392,
+      "longer": 0,
+      "baseline_only": 0,
+      "additional_certified_shortest": 202,
+      "shared_certified_shortest": 415
+    },
+    "paris_with_incumbents": {
+      "paths": 429,
+      "blocklift_only": 198,
+      "shorter": 36,
+      "equal": 393,
+      "longer": 0,
+      "baseline_only": 0,
+      "additional_certified_shortest": 198,
+      "shared_certified_shortest": 419
+    },
+    "reconfaigeration": {
+      "paths": 250,
+      "blocklift_only": 377,
+      "shorter": 0,
+      "equal": 250,
+      "longer": 0,
+      "baseline_only": 0,
+      "additional_certified_shortest": 367,
+      "shared_certified_shortest": 250
+    }
+  }
+}
