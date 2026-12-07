@@ -1,0 +1,9 @@
+{
+  "solver_commit": "428f21983f234cc6cd16c948471fb68dcb2235ef",
+  "solver_modules_sha256": "ad3ee3f3155c96af43a5ddf3489ac9ec79adc5452ad6f682e737e88d45ece96c",
+  "benchmark_and_public_results_commit": "df807b6b6ea66b7ec37a5371c58967eecc5ce762",
+  "python": "3.14.2",
+  "comparison_tables": "data/paper-comparison.json",
+  "archived_run": "data/reproduced-core-693.jsonl",
+  "third_party_docker": "https://github.com/core-challenge/2022solver-showcase/blob/main/Froleyks/README.md"
+}

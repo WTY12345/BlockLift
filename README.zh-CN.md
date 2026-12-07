@@ -4,6 +4,17 @@
 
 阻挡摘要法求解**令牌跳跃下的独立集重构**。核心做法是把局部状态的对外阻挡关系和局部连通性保留下来，在较小的状态图中搜索，再把走法还原成原图上的合法移动。对满足结构条件的实例，摘要用于精确判定可达性。通用分支也用阻挡信息生成候选，但限时搜索可能返回未判定。
 
+## 论文复现发行版
+
+下载 [BlockLift-reproduction.zip](https://github.com/WTY12345/BlockLift/releases/download/paper-artifact-20261207/BlockLift-reproduction.zip)，内含冻结求解器、核验器、逐例记录与实验驱动。仓库内的命令见[复现说明](reproduction/README.zh-CN.md)。
+
+- 归档结果为 **627 条合法路径及 66 个不可达证书**。15 秒内内部搜索完成 **688** 例，完整 CLI 完成 **685** 例。
+- 与 SRIP 主配置相比，**477** 条等长，另有 **150** 条路径。合并所有公开 SRIP 配置后，**492** 条等长，另有 **135** 条路径。
+- 集成求解器使用显式摘要。给定核心的 2-SAT 结构算法单独评测，新增 693 例适用性筛查和 15 例核心规模实验。
+
+[从逐例日志重算](reproduction/paper_comparison.py) · [冻结汇总数据](reproduction/data/paper-comparison.json)
+
+
 ## 1. 问题与单步阻挡
 
 给定无向简单图 $G=(V,E)$ 和两个大小同为 $k$ 的独立集 $S,T$，令

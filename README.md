@@ -4,6 +4,17 @@
 
 BlockLift solves independent set reconfiguration under token jumping. It retains each local configuration's effect on the rest of the graph and its connectivity within that interface. The solver searches the resulting quotient and lifts a successful walk to legal moves on the original graph. It also includes specialized solvers and budgeted generic search.
 
+## Paper reproduction release
+
+Download [BlockLift-reproduction.zip](https://github.com/WTY12345/BlockLift/releases/download/paper-artifact-20261207/BlockLift-reproduction.zip) for the pinned solver, evidence verifier, data and experiment drivers. Follow [the reproduction guide](reproduction/README.md) from a repository checkout.
+
+- Archived outcomes: **627 legal paths and 66 non-reachability certificates**. At 15 seconds the internal search returned **688** outcomes and the complete in-process CLI returned **685**.
+- Against the main SRIP configuration, BlockLift matches **477** lengths and returns **150** additional paths. Across all released SRIP configurations it matches **492** lengths and returns **135** additional paths.
+- The integrated solver uses explicit summaries. The supplied-core 2-SAT algorithm has separate experiments, including the 693-case applicability screen and the 15-case core-size study.
+
+[Rebuild the paper comparison](reproduction/paper_comparison.py) · [Archived paper summary](reproduction/data/paper-comparison.json)
+
+
 ## Problem and moves
 
 The input is a simple undirected graph and two independent sets of equal size. A jump replaces one occupied vertex with an unoccupied vertex while preserving independence. For a current set $I$ and a candidate destination $v$, let $b_I(v)=|N_G(v)\cap I|$. If it is zero, any token can move to $v$. If it is one, the unique blocker must move. If it is at least two, the destination is unavailable in one jump. The implementation uses integer bitsets. [Command line and verification](blocklift/cli.py)

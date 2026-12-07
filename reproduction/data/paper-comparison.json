@@ -1,0 +1,80 @@
+{
+  "final_outcomes": {
+    "found": 627,
+    "unreachable": 66
+  },
+  "internal_search": {
+    "within_15_seconds": {
+      "found": 622,
+      "unreachable": 66
+    },
+    "median_seconds": 0.010555099999692175,
+    "p95_seconds": 0.3187115000000631
+  },
+  "in_process_cli": {
+    "within_15_seconds": {
+      "found": 619,
+      "unreachable": 66
+    },
+    "median_seconds": 0.0732203000006848,
+    "p95_seconds": 0.7321348000004946
+  },
+  "public_comparison": {
+    "srip_main": {
+      "paths": 477,
+      "blocklift_only": 150,
+      "shorter": 0,
+      "equal": 477,
+      "longer": 0,
+      "baseline_only": 0
+    },
+    "srip_all": {
+      "paths": 492,
+      "blocklift_only": 135,
+      "shorter": 0,
+      "equal": 492,
+      "longer": 0,
+      "baseline_only": 0
+    },
+    "nuasp": {
+      "paths": 432,
+      "blocklift_only": 195,
+      "shorter": 0,
+      "equal": 432,
+      "longer": 0,
+      "baseline_only": 0
+    },
+    "paris_normal": {
+      "paths": 425,
+      "blocklift_only": 202,
+      "shorter": 33,
+      "equal": 392,
+      "longer": 0,
+      "baseline_only": 0
+    },
+    "paris_with_incumbents": {
+      "paths": 429,
+      "blocklift_only": 198,
+      "shorter": 36,
+      "equal": 393,
+      "longer": 0,
+      "baseline_only": 0
+    },
+    "reconfaigeration": {
+      "paths": 250,
+      "blocklift_only": 377,
+      "shorter": 0,
+      "equal": 250,
+      "longer": 0,
+      "baseline_only": 0
+    },
+    "all_public_configurations": {
+      "paths": 517,
+      "blocklift_only": 110,
+      "shorter": 22,
+      "equal": 495,
+      "longer": 0,
+      "baseline_only": 0
+    }
+  }
+}
