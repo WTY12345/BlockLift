@@ -35,7 +35,7 @@ python -X utf8 reproduction/cross_family_ablation.py --solver . --inputs benchma
 python -X utf8 reproduction/core_structure.py --max-core 12 --inputs benchmark/instances --output checked/core-structure.jsonl
 python -X utf8 reproduction/core_size_scaling.py --output checked/core-size.jsonl
 python -X utf8 reproduction/matched_core_only.py --output checked/matched-standard.jsonl
-python -X utf8 reproduction/matched_core_only.py --seconds 5 --caps 1000000 --select detour:1024 locked:256 --output checked/matched-large-cap.jsonl
+python -X utf8 reproduction/matched_core_only.py --seconds 5 --caps 1000000 --select detour:1024 frozen:256 --output checked/matched-large-cap.jsonl
 python -X utf8 reproduction/proof_audit.py
 python -X utf8 reproduction/verify_two_choice.py
 ~~~
@@ -52,7 +52,7 @@ with the frozen dependencies and an executable from the official container. The 
 container_same_machine.py accepts --solver, --inputs, --baseline, and --output. The 28 archived
 records are included. SRIP comparisons use the authors' released CSV.
 
-[Official ReconfAIGERation container](https://github.com/core-challenge/2022solver-showcase/blob/main/Froleyks/README.md)
+[Docker reproduction commands](same-machine.md) · [Official ReconfAIGERation container](https://github.com/core-challenge/2022solver-showcase/blob/main/Froleyks/README.md)
 
 ## Additional checks and source map
 
