@@ -1,3 +1,21 @@
+[**English**](README.md)　|　[**简体中文**](README.zh-CN.md)
+
+# 阻挡摘要法（BlockLift）
+
+CoRe 共 693 例，其中 621 条路径已证全局最短，6 条合法路径的最短性仍开放，66 例已证不可达。[下载冻结源码与逐例结果](https://github.com/WTY12345/BlockLift/releases/tag/certified-621)。在解压目录执行以下命令。
+
+```sh
+python -m pip install -r reproduction/requirements.txt
+python download_benchmark.py
+python run_certified_benchmark.py --inputs benchmark/instances --output-dir output
+```
+
+[Queen distance checks / 皇后图距离核验](QUEEN-DISTANCE.md)
+
+# 皇后图距离核验版
+
+627 个可达实例中有 621 个已证全局最短，另外 66 例不可达。[当前版本运行说明](QUEEN-DISTANCE.md)。下文保留 617 例父版本的复现记录。
+
 [![English — Switch language](https://img.shields.io/badge/English-Switch%20language-1769AA?style=for-the-badge)](README.md)  [![简体中文 — 当前](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-%E5%BD%93%E5%89%8D-1f2937?style=for-the-badge)](README.zh-CN.md)
 
 # 阻挡摘要法（BlockLift）

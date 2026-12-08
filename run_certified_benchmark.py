@@ -207,7 +207,10 @@ def main():
     parser.add_argument("--seconds", type=float, default=15.0, help="Seconds per case for the base search.")
     parser.add_argument("--queen-seconds", type=float, default=240.0, help="Seconds per queen refinement.")
     parser.add_argument("--cxx", default="g++", help="C++17 compiler for fresh queen refinement.")
+    parser.add_argument('--require-all-shortest', action='store_true')
+    parser.add_argument('--cut-seconds', type=float, default=1800)
     args = parser.parse_args()
+    if args.cut_seconds < 0: parser.error('nonnegative cut budget required')
     if not __debug__:
         parser.error("Run without Python optimization so proof and witness assertions execute.")
     if args.replay and args.baseline_run:
@@ -240,10 +243,14 @@ def main():
             raise ValueError("The run and proof ledger must cover the same 693 CoRe inputs")
         if not args.replay:
             refine_fresh(records, expected, workspace, inputs, args.cxx, args.queen_seconds)
+        from queen_distance_extension import refine as refine_queens
+        refine_queens(records, workspace, inputs, args.cxx, args.cut_seconds, args.replay)
         summary = write_and_verify(records, expected, output, inputs, "replay" if args.replay else "solve")
     print(json.dumps(summary, indent=2), flush=True)
-    if (summary["reachable"], summary["unreachable"], summary["shortest_certified"]) != (627, 66, 617):
-        raise SystemExit("This run did not reach the release target of 627/66 outcomes and 617 certified shortest paths.")
+    if args.require_all_shortest and summary["shortest_certified"] != 627:
+        raise SystemExit("The 627-shortest release gate is open: at least one lower bound is unsettled.")
+    if (summary["reachable"], summary["unreachable"], summary["shortest_certified"]) != (627, 66, 621):
+        raise SystemExit("This run did not reach the release target of 627/66 outcomes and 621 certified shortest paths.")
 
 
 if __name__ == "__main__":

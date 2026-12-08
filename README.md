@@ -1,3 +1,21 @@
+[**English**](README.md)　|　[**简体中文**](README.zh-CN.md)
+
+# BlockLift
+
+On the 693 CoRe instances, BlockLift returns 621 certified shortest paths, six further legal paths with open distances, and 66 verified negative outcomes. Download the [frozen code and reference results](https://github.com/WTY12345/BlockLift/releases/tag/certified-621). From the extracted package, run:
+
+```sh
+python -m pip install -r reproduction/requirements.txt
+python download_benchmark.py
+python run_certified_benchmark.py --inputs benchmark/instances --output-dir output
+```
+
+[Queen distance checks / 皇后图距离核验](QUEEN-DISTANCE.md)
+
+# Queen distance extension — 621 certified shortest paths
+
+The current frozen ledger covers 627 reachable instances, including 621 certified shortest paths, and 66 unreachable instances. The remaining 6 reachable cases have certified intervals. [Run the current version](QUEEN-DISTANCE.md). The following documentation describes the 617-case parent release.
+
 [![English — Current](https://img.shields.io/badge/English-Current-1f2937?style=for-the-badge)](README.md)  [![简体中文 — 切换语言](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-%E5%88%87%E6%8D%A2%E8%AF%AD%E8%A8%80-1769AA?style=for-the-badge)](README.zh-CN.md)
 
 # BlockLift for independent set reconfiguration

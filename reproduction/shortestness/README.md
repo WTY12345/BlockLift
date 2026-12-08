@@ -1,3 +1,7 @@
+# Queen distance extension — 621 certified shortest paths
+
+The current frozen ledger covers 627 reachable instances, including 621 certified shortest paths, and 66 unreachable instances. The remaining 6 reachable cases have certified intervals. [Run the current version](../../QUEEN-DISTANCE.md). The following documentation describes the 617-case parent release.
+
 # Shortest-path evidence for CoRe
 
 All 693 CoRe outcomes have independently replayed witnesses or non-reachability certificates. There are 627 reachable instances. In the combined frozen and supplemental evidence, 617 have established global shortest lengths and 10 have open shortestness intervals. Evidence from published exact references and from independent algorithmic checks is identified per instance.

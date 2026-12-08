@@ -1,0 +1,9 @@
+{
+  "endpoint_pair_trials": 623,
+  "checks": 1481,
+  "bfs_agreement": true,
+  "cut_filter_bits": 64,
+  "all_four": true,
+  "unreachable_four_pairs": 288,
+  "seed": 1208627
+}
