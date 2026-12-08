@@ -1,5 +1,7 @@
 # BlockLift 论文复现
 
+要复现含 **617 条全局最短路径**的新版结果，使用[冻结版及统一入口](../README.zh-CN.md#core-最短性认证冻结版)。本页也保留原限时实验的复现说明。
+
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 解压完整复现包后，在同时含 blocklift/、benchmark/ 和 reproduction/ 的目录执行。

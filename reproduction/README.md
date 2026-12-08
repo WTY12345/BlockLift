@@ -6,6 +6,8 @@ Use Python 3.14.2 for the recorded environment. Commands below run from the dire
 containing both blocklift/ and reproduction/. The archive includes the solver and the downloader.
 The downloader fetches the pinned public inputs (around 300 MB unpacked).
 
+For the integrated **617 shortest-path** results, use the [certified CoRe release and commands](../README.md#certified-core-release). This page also documents the original timed measurements.
+
 ## Replay the archived paper evidence
 
 ~~~sh

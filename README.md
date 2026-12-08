@@ -4,7 +4,24 @@
 
 BlockLift solves independent set reconfiguration under token jumping. It retains each local configuration's effect on the rest of the graph and its connectivity within that interface. The solver searches the resulting quotient and lifts a successful walk to legal moves on the original graph. It also includes specialized solvers and budgeted generic search.
 
-## Paper reproduction release
+## Certified CoRe release
+
+Download [the complete reproduction package](https://github.com/WTY12345/BlockLift/releases/download/certified-core-20261208/BlockLift-reproduction.zip). This frozen release covers **693** cases with **617 globally shortest paths**, **10 legal paths with open shortestness bounds**, and **66 checked non-reachability decisions**. On the 477 cases solved by the main SRIP configuration, all lengths agree. There are 150 additional legal paths, of which 140 have global shortestness evidence.
+
+Run the following from the extracted directory with Python 3.14 and a C++17 compiler such as g++.
+
+~~~sh
+python -m pip install -r reproduction/requirements.txt
+python -X utf8 download_benchmark.py
+python -X utf8 run_certified_benchmark.py --output-dir checked/solve
+~~~
+
+The entry point generates paths from the original graphs by running the frozen base solver and refining cases with the LGC or queen procedures. The proof ledger supplies reference lengths and bounds. Generated paths are verified on the original graphs, and a path is marked shortest only if its length equals the established lower bound. To rebuild the exact archived witnesses without recompiling or rerunning the search, add --replay and use a separate output directory. See the [proof methods and per-instance data](reproduction/shortestness/README.md).
+
+The earlier [timing release](https://github.com/WTY12345/BlockLift/releases/tag/paper-artifact-20261207) records the 15-second base-search measurements. The structural refinements have a separate budget. A timed rerun may vary by machine. The certified entry point reports its actual counts and exits with failure if it falls short of 617.
+
+
+## Original timed benchmark
 
 Download [BlockLift-reproduction.zip](https://github.com/WTY12345/BlockLift/releases/download/paper-artifact-20261207/BlockLift-reproduction.zip) for the pinned solver, evidence verifier, data and experiment drivers. Follow [the reproduction guide](reproduction/README.md) from a repository checkout.
 

@@ -25,6 +25,15 @@ Every intercomponent transposition merging two groups of initial cycles costs a 
 
 ## Reproduce the supplement
 
+Run the integrated solver from the repository or release root after downloading the pinned inputs.
+
+~~~sh
+python -X utf8 run_certified_benchmark.py --output-dir checked/solve
+python -X utf8 run_certified_benchmark.py --replay --output-dir checked/replay
+~~~
+
+The first command generates paths from the original graphs. The second rebuilds the archived witnesses from the frozen and supplemental records. Each command writes core-certified-693.jsonl, core-certified-693.csv, and core-certified-summary.json after validation. The JSONL retains per-instance witness provenance, and the CSV includes the certified distance and lower bound. The first command can take longer than the historical timed run; a C++17 compiler is needed if a queen instance requires refinement. The verifier uses this proof archive for exact bounds, including published exact references. Commands to repeat independent proof searches remain in the supplement.
+
 Use Python 3.14, SciPy 1.18.1 for the assignment checks, and a C++17 compiler for queen search. The original contest graphs and endpoints are fetched by the included downloader.
 
 ```

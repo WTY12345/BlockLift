@@ -4,7 +4,24 @@
 
 阻挡摘要法求解**令牌跳跃下的独立集重构**。核心做法是把局部状态的对外阻挡关系和局部连通性保留下来，在较小的状态图中搜索，再把走法还原成原图上的合法移动。对满足结构条件的实例，摘要用于精确判定可达性。通用分支也用阻挡信息生成候选，但限时搜索可能返回未判定。
 
-## 论文复现发行版
+## CoRe 最短性认证冻结版
+
+下载[完整复现包](https://github.com/WTY12345/BlockLift/releases/download/certified-core-20261208/BlockLift-reproduction.zip)。最新冻结版覆盖 **693** 例，其中 **617 条全局最短路径**、**10 条带上下界的合法路径**、**66 例已核验不可达**。SRIP 主配置的 477 例全部等长；额外找到 150 条合法路径，其中 140 条已证全局最短。
+
+解压后在根目录运行。求解使用 Python 3.14 及 g++ 等 C++17 编译器。
+
+~~~sh
+python -m pip install -r reproduction/requirements.txt
+python -X utf8 download_benchmark.py
+python -X utf8 run_certified_benchmark.py --output-dir checked/solve
+~~~
+
+入口先用冻结求解器从 CoRe 原图求解，再调用皇后图和 LGC 的结构精修程序生成所需的新路径。证明账本提供已知下界和参考长度，程序在原图上重放路径，长度达到已证下界的才计为最短。要重新整合和核验归档见证，可加 --replay 并使用另一个输出目录。[数学证明、逐例数据与核验说明](reproduction/shortestness/README.md)
+
+[旧版计时发布](https://github.com/WTY12345/BlockLift/releases/tag/paper-artifact-20261207)保存论文所用的 15 秒基础求解记录。结构精修另计预算。限时重跑受机器影响，工具始终报告实测结果，未达到 617 条时返回失败状态。
+
+
+## 原始限时基准
 
 下载 [BlockLift-reproduction.zip](https://github.com/WTY12345/BlockLift/releases/download/paper-artifact-20261207/BlockLift-reproduction.zip)，内含冻结求解器、核验器、逐例记录与实验驱动。仓库内的命令见[复现说明](reproduction/README.zh-CN.md)。
 

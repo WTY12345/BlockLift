@@ -21,6 +21,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--seconds",type=float,default=15)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--inputs",type=Path,default=DATA/"instances")
     args = parser.parse_args()
     if not isfinite(args.seconds) or args.seconds<=0:
         parser.error("a positive finite budget is required")
@@ -60,7 +61,7 @@ def main():
                 trial.unlink(missing_ok=True)
                 began = perf_counter()
                 try:
-                    sys.argv = ["blocklift",str(DATA/"instances"/graph),str(DATA/"instances"/endpoints),
+                    sys.argv = ["blocklift",str(args.inputs/graph),str(args.inputs/endpoints),
                                 "--seconds",str(args.seconds),"--output",str(trial)]
                     with redirect_stderr(diagnostics):
                         cli()
