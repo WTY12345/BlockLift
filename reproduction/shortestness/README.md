@@ -1,15 +1,11 @@
-# Queen distance extension — 621 certified shortest paths
-
-The current frozen ledger covers 627 reachable instances, including 621 certified shortest paths, and 66 unreachable instances. The remaining 6 reachable cases have certified intervals. [Run the current version](../../QUEEN-DISTANCE.md). The following documentation describes the 617-case parent release.
-
 # Shortest-path evidence for CoRe
 
-All 693 CoRe outcomes have independently replayed witnesses or non-reachability certificates. There are 627 reachable instances. In the combined frozen and supplemental evidence, 617 have established global shortest lengths and 10 have open shortestness intervals. Evidence from published exact references and from independent algorithmic checks is identified per instance.
+All 693 CoRe outcomes have independently replayed witnesses or non-reachability certificates. There are 627 reachable instances. In the combined frozen and supplemental evidence, 621 have established global shortest lengths and six have open shortestness intervals. Evidence from published exact references and from independent algorithmic checks is identified per instance.
 
 | SRIP coverage scope | Shared instances with equal certified shortest length | Additional admissible BlockLift paths | Additional paths certified shortest |
 | --- | ---: | ---: | ---: |
-| Published main configuration | 477 | 150 | 140 |
-| Union of released configurations | 492 | 135 | 125 |
+| Published main configuration | 477 | 150 | 144 |
+| Union of released configurations | 492 | 135 | 129 |
 
 The supplemental runs use their own proof budgets. The published 15-second coverage and runtime measurements refer to the frozen run.
 
@@ -37,6 +33,10 @@ python -X utf8 run_certified_benchmark.py --replay --output-dir checked/replay
 ~~~
 
 The first command generates paths from the original graphs. The second rebuilds the archived witnesses from the frozen and supplemental records. Each command writes core-certified-693.jsonl, core-certified-693.csv, and core-certified-summary.json after validation. The JSONL retains per-instance witness provenance, and the CSV includes the certified distance and lower bound. The first command can take longer than the historical timed run; a C++17 compiler is needed if a queen instance requires refinement. The verifier uses this proof archive for exact bounds, including published exact references. Commands to repeat independent proof searches remain in the supplement.
+
+### Rebuild the archived parent ledger (617 shortest paths)
+
+First unpack `BlockLift-shortestness-supplement.zip` into an empty directory and change to that directory. The commands below operate on that historical ledger. The four additional queen certificates are documented in [the current extension](../../QUEEN-DISTANCE.md).
 
 Use Python 3.14, SciPy 1.18.1 for the assignment checks, and a C++17 compiler for queen search. The original contest graphs and endpoints are fetched by the included downloader.
 

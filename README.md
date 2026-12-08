@@ -1,21 +1,3 @@
-[**English**](README.md)　|　[**简体中文**](README.zh-CN.md)
-
-# BlockLift
-
-On the 693 CoRe instances, BlockLift returns 621 certified shortest paths, six further legal paths with open distances, and 66 verified negative outcomes. Download the [frozen code and reference results](https://github.com/WTY12345/BlockLift/releases/tag/certified-621). From the extracted package, run:
-
-```sh
-python -m pip install -r reproduction/requirements.txt
-python download_benchmark.py
-python run_certified_benchmark.py --inputs benchmark/instances --output-dir output
-```
-
-[Queen distance checks / 皇后图距离核验](QUEEN-DISTANCE.md)
-
-# Queen distance extension — 621 certified shortest paths
-
-The current frozen ledger covers 627 reachable instances, including 621 certified shortest paths, and 66 unreachable instances. The remaining 6 reachable cases have certified intervals. [Run the current version](QUEEN-DISTANCE.md). The following documentation describes the 617-case parent release.
-
 [![English — Current](https://img.shields.io/badge/English-Current-1f2937?style=for-the-badge)](README.md)  [![简体中文 — 切换语言](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-%E5%88%87%E6%8D%A2%E8%AF%AD%E8%A8%80-1769AA?style=for-the-badge)](README.zh-CN.md)
 
 # BlockLift for independent set reconfiguration
@@ -24,20 +6,21 @@ BlockLift solves independent set reconfiguration under token jumping. It retains
 
 ## Certified CoRe release
 
-Download [the complete reproduction package](https://github.com/WTY12345/BlockLift/releases/download/certified-core-20261208/BlockLift-reproduction.zip). This frozen release covers **693** cases with **617 globally shortest paths**, **10 legal paths with open shortestness bounds**, and **66 checked non-reachability decisions**. On the 477 cases solved by the main SRIP configuration, all lengths agree. There are 150 additional legal paths, of which 140 have global shortestness evidence.
+Download the [reader edition](https://github.com/WTY12345/BlockLift/releases/download/certified-621/BlockLift-621-reproduction.zip) or use this repository. Both use the frozen solver on the 693 CoRe inputs. The [original source ZIP](https://github.com/WTY12345/BlockLift/releases/download/certified-621/BlockLift-queen-certified-621.zip) and [reference outputs](https://github.com/WTY12345/BlockLift/releases/download/certified-621/BlockLift-queen-certified-621-results.zip) are also available. The runner does not need the reference outputs.
 
-Run the following from the extracted directory with Python 3.14 and a C++17 compiler such as g++.
+From the extracted directory, use Python 3.14 and a C++17 compiler available as `g++` on PATH. The downloader needs network access for 1,212 pinned input files. Use an empty output directory for a fresh run.
 
 ~~~sh
 python -m pip install -r reproduction/requirements.txt
 python -X utf8 download_benchmark.py
-python -X utf8 run_certified_benchmark.py --output-dir checked/solve
+python -X utf8 run_certified_benchmark.py --output-dir output
 ~~~
 
-The entry point generates paths from the original graphs by running the frozen base solver and refining cases with the LGC or queen procedures. The proof ledger supplies reference lengths and bounds. Generated paths are verified on the original graphs, and a path is marked shortest only if its length equals the established lower bound. To rebuild the exact archived witnesses without recompiling or rerunning the search, add --replay and use a separate output directory. See the [proof methods and per-instance data](reproduction/shortestness/README.md).
+Read `output/core-certified-summary.json`. The expected fields are `instances=693`, `reachable=627`, `unreachable=66`, `shortest_certified=621`, `reachable_without_shortest_witness=6`, and `unresolved=0`. The adjacent CSV gives a lower bound, path length and evidence source per case. The JSONL holds the witnesses. All 477 lengths reported by the main SRIP configuration agree. Of 150 additional paths, 144 have certified shortest lengths.
 
-The earlier [timing release](https://github.com/WTY12345/BlockLift/releases/tag/paper-artifact-20261207) records the 15-second base-search measurements. The structural refinements have a separate budget. A timed rerun may vary by machine. The certified entry point reports its actual counts and exits with failure if it falls short of 617.
+To check the archived witnesses on the downloaded graphs, run `python -X utf8 run_certified_benchmark.py --replay --output-dir replay`. Both modes use the frozen lower-bound ledger. The default mode regenerates paths; the 15-second internal budget applies to the base search. Refinement, checks and optional proof searches take additional time. A timed run that misses the published target exits with a nonzero status.
 
+See [queen proof commands](QUEEN-DISTANCE.md) for independent lower-bound search, and the [endpoint audit package](https://github.com/WTY12345/BlockLift/releases/download/certified-621/BlockLift-endpoint-audit.zip) for the 55-pair experiment reported in the discussion. The latter's README explains how to replay the released evidence or run the solver on new endpoint pairs generated by the frozen protocol.
 
 ## Original timed benchmark
 
@@ -128,5 +111,3 @@ The ablation tables can be reconstructed directly from their packaged data:
 ~~~
 
 The [matched-exterior reproduction guide](experiments/matched-exterior/README.md) gives separate commands for rebuilding the paper's CoRe table, replaying the independent run, regenerating Fig. 4, and running the same-objective cap comparison from scratch.
-
-The [shortestness supplement](reproduction/shortestness/README.md) gives the proof, per-instance evidence, and runnable artifact. It establishes 617 of 627 reachable cases as shortest, including 140 additional cases beyond the main SRIP configuration. Ten shortestness intervals remain open.

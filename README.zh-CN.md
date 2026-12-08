@@ -1,21 +1,3 @@
-[**English**](README.md)　|　[**简体中文**](README.zh-CN.md)
-
-# 阻挡摘要法（BlockLift）
-
-CoRe 共 693 例，其中 621 条路径已证全局最短，6 条合法路径的最短性仍开放，66 例已证不可达。[下载冻结源码与逐例结果](https://github.com/WTY12345/BlockLift/releases/tag/certified-621)。在解压目录执行以下命令。
-
-```sh
-python -m pip install -r reproduction/requirements.txt
-python download_benchmark.py
-python run_certified_benchmark.py --inputs benchmark/instances --output-dir output
-```
-
-[Queen distance checks / 皇后图距离核验](QUEEN-DISTANCE.md)
-
-# 皇后图距离核验版
-
-627 个可达实例中有 621 个已证全局最短，另外 66 例不可达。[当前版本运行说明](QUEEN-DISTANCE.md)。下文保留 617 例父版本的复现记录。
-
 [![English — Switch language](https://img.shields.io/badge/English-Switch%20language-1769AA?style=for-the-badge)](README.md)  [![简体中文 — 当前](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-%E5%BD%93%E5%89%8D-1f2937?style=for-the-badge)](README.zh-CN.md)
 
 # 阻挡摘要法（BlockLift）
@@ -24,20 +6,21 @@ python run_certified_benchmark.py --inputs benchmark/instances --output-dir outp
 
 ## CoRe 最短性认证冻结版
 
-下载[完整复现包](https://github.com/WTY12345/BlockLift/releases/download/certified-core-20261208/BlockLift-reproduction.zip)。最新冻结版覆盖 **693** 例，其中 **617 条全局最短路径**、**10 条带上下界的合法路径**、**66 例已核验不可达**。SRIP 主配置的 477 例全部等长；额外找到 150 条合法路径，其中 140 条已证全局最短。
+下载[复现包](https://github.com/WTY12345/BlockLift/releases/download/certified-621/BlockLift-621-reproduction.zip)或使用本仓库源码。两种入口均使用冻结求解器处理 693 个 CoRe 实例。发布页还提供[原始冻结源码 ZIP](https://github.com/WTY12345/BlockLift/releases/download/certified-621/BlockLift-queen-certified-621.zip)和[逐例结果对照](https://github.com/WTY12345/BlockLift/releases/download/certified-621/BlockLift-queen-certified-621-results.zip)。从原图重跑只需要代码和下载的输入。
 
-解压后在根目录运行。求解使用 Python 3.14 及 g++ 等 C++17 编译器。
+在解压目录运行下列命令。使用 Python 3.14，并确保命令行能找到支持 C++17 的 `g++`。下载器联网获取固定提交中的 1,212 个输入文件。独立重跑时指定新的空输出目录。
 
 ~~~sh
 python -m pip install -r reproduction/requirements.txt
 python -X utf8 download_benchmark.py
-python -X utf8 run_certified_benchmark.py --output-dir checked/solve
+python -X utf8 run_certified_benchmark.py --output-dir output
 ~~~
 
-入口先用冻结求解器从 CoRe 原图求解，再调用皇后图和 LGC 的结构精修程序生成所需的新路径。证明账本提供已知下界和参考长度，程序在原图上重放路径，长度达到已证下界的才计为最短。要重新整合和核验归档见证，可加 --replay 并使用另一个输出目录。[数学证明、逐例数据与核验说明](reproduction/shortestness/README.md)
+查看 `output/core-certified-summary.json`。预期为 `instances=693`、`reachable=627`、`unreachable=66`、`shortest_certified=621`、`reachable_without_shortest_witness=6`、`unresolved=0`。同目录 CSV 给出每例下界、路径长度和证据来源，JSONL 保存见证。SRIP 主配置的 477 个最短长度全部匹配，另有 150 条合法路径，其中 144 条已证最短。
 
-[旧版计时发布](https://github.com/WTY12345/BlockLift/releases/tag/paper-artifact-20261207)保存论文所用的 15 秒基础求解记录。结构精修另计预算。限时重跑受机器影响，工具始终报告实测结果，未达到 617 条时返回失败状态。
+如需在下载的原图上核验归档见证，运行 `python -X utf8 run_certified_benchmark.py --replay --output-dir replay`。两种模式均使用冻结下界台账。默认模式从原图重新生成路径，每例 15 秒仅指基础搜索，精修、核验与独立证明搜索另计时间。限时运行未达到发布目标时，程序返回非零退出码。
 
+[皇后图下界复算说明](QUEEN-DISTANCE.md)给出独立搜索命令。[端点盲测复现包](https://github.com/WTY12345/BlockLift/releases/download/certified-621/BlockLift-endpoint-audit.zip)对应讨论部分的 55 对端点。包内说明涵盖归档见证核验与按原协议重新生成端点求解。
 
 ## 原始限时基准
 
@@ -243,5 +226,3 @@ python -X utf8 core_reproduction_table.py --output-dir checked
 python -X utf8 summarize_matched.py --original data/matched-original.jsonl --same-objective data/matched-core-only.jsonl --large-cap data/matched-large-cap.jsonl --output checked/matched-summary.json
 python -X utf8 matched_core_only.py --seconds 1 --repeats 3 --caps 20000 200000 --output matched-core-only-rerun.jsonl
 ~~~
-
-[最短性复现补包](reproduction/shortestness/README.md) 提供数学证明、逐例证据和复现代码。627 个可达实例中 617 个已证最短，SRIP 主配置未覆盖的 150 例中 140 例已证最短，另有 10 例保留上下界。
